@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Todo App</title>
+
+    <!-- Favicon using PNG -->
+    <link rel="icon" type="image/png" href="/images/Favicon.png" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+
+
+<body>
+
+    <div class="container">
+
+        <h2>📝 Todo List</h2>
+
+        <!-- ADD TASK FORM -->
+        <form action="/save" method="post" th:object="${todo}">
+            <input type="text" th:field="*{title}" placeholder="Enter your task..." required>
+            <button type="submit">Add</button>
+        </form>
+
+        <!-- TASK TABLE -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="t : ${todos}">
+                    <td th:text="${t.title}"></td>
+
+                    <td>
+                        <span th:if="${t.completed}" class="status-done">Completed ✅</span>
+                        <span th:unless="${t.completed}" class="status-pending">Pending ⏳</span>
+                    </td>
+
+                    <td>
+                        <a th:href="@{/toggle/{id}(id=${t.id})}" th:class="${t.completed ? 'pending' : 'done'}"
+                            th:text="${t.completed ? 'Mark Pending' : 'Mark Done'}">
+                        </a>
+
+                        <a th:href="@{/delete/{id}(id=${t.id})}" class="delete"
+                            onclick="return confirm('Delete this task?')">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+
+</html>
